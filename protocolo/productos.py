@@ -26,7 +26,7 @@ from rasterstats import zonal_stats
 
 # Añadimos la ruta con el código a nuestro pythonpath para poder importar la clase Landsat
 sys.path.append('/root/git/ProtocoloV2/protocolo')
-from config import SSH_USER, SSH_KEY_PATH, SERVER_HOSTS
+from config import SSH_USER, SSH_KEY_PATH, SERVER_HOSTS, GEONETWORK_USERNAME, GEONETWORK_PASSWORD
 
 #from utils import process_composition_rgb, process_flood_mask, generar_metadatos_flood, subir_xml_y_tif_a_geonetwork
 from utils import * 
@@ -1524,7 +1524,7 @@ class Product(object):
             # IMPORTANTE: Debe ejecutarse ANTES de movidas_de_servidores() para que el PNG exista
             print('Generando metadatos y publicando en GeoNetwork...')
             generar_metadatos_flood(self)
-            self.publicar_en_geonetwork("diegogarcia", "iV524qI&aefq")
+            self.publicar_en_geonetwork(GEONETWORK_USERNAME, GEONETWORK_PASSWORD)
 
             # Check cloud coverage before sending to servers
             SKIP_CLOUD_CHECK = True  # Para pruebas
